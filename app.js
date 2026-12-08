@@ -2141,6 +2141,180 @@ function renderTratoCaseStudy(project) {
   `;
 }
 
+function renderBiaCaseStudy(project) {
+  const s = project.story;
+
+  const chips = s.context
+    .map(
+      (c) => `
+        <div class="rappi-chip">
+          <span class="rappi-chip-label">${c.label}</span>
+          <span class="rappi-chip-value">${c.value}</span>
+        </div>
+      `
+    )
+    .join("");
+
+  const points = (list) =>
+    list
+      .map(
+        (p, i) => `
+          <div class="rappi-point">
+            <span class="rappi-point-index">0${i + 1}</span>
+            <div>
+              <h4>${p.t}</h4>
+              <p>${p.d}</p>
+            </div>
+          </div>
+        `
+      )
+      .join("");
+
+  const objectives = s.objectives
+    .map(
+      (o) => `
+        <div class="rappi-objective">
+          <span class="rappi-objective-n">${o.n}</span>
+          <h4>${o.t}</h4>
+          <p>${o.d}</p>
+        </div>
+      `
+    )
+    .join("");
+
+  const mockup = (m) => `
+    <figure class="trato-mockup bia-shot${m.narrow ? " bia-shot--narrow" : ""}">
+      <img src="${m.src}" alt="${m.caption}" loading="lazy" />
+      <figcaption>${m.caption}</figcaption>
+    </figure>
+  `;
+
+  const acts = s.proposal.acts
+    .map(
+      (a) => `
+        <div class="rappi-act">
+          <p class="rappi-kicker">${a.kicker}</p>
+          <h3>${a.title}</h3>
+          <p class="rappi-act-body">${a.body}</p>
+          ${a.mockup ? mockup(a.mockup) : ""}
+          ${
+            a.figures.length
+              ? `<div class="rappi-act-figures rappi-act-figures--even">${a.figures
+                  .map(
+                    (f) => `
+                      <figure class="rappi-act-figure rappi-act-figure--screen">
+                        <img src="${f.src}" alt="${f.caption}" loading="lazy" />
+                        <figcaption>${f.caption}</figcaption>
+                      </figure>
+                    `
+                  )
+                  .join("")}</div>`
+              : ""
+          }
+        </div>
+      `
+    )
+    .join("");
+
+  const decisions = s.decisions
+    .map(
+      (d) => `
+        <div class="rappi-decision">
+          <span class="rappi-decision-law">${d.law}</span>
+          <h4>${d.t}</h4>
+          <p>${d.d}</p>
+        </div>
+      `
+    )
+    .join("");
+
+  const paragraphs = (list) => list.map((p) => `<p>${p}</p>`).join("");
+  const lessons = s.lessons.map((l) => `<li>${l}</li>`).join("");
+
+  return `
+    <div class="detail rappi rappi--trato rappi--bia">
+      <div class="wrap">
+        <a class="back-link" href="#/proyectos">&larr; Todos los proyectos</a>
+      </div>
+
+      <div class="wrap rappi-hero">
+        <p class="detail-tag">${projectCategories(project).join(" &middot; ")} &middot; ${project.year}</p>
+        ${caseTitle(project)}
+        <p class="rappi-tagline">${s.tagline}</p>
+        <div class="rappi-chips">${chips}</div>
+        ${mockup(s.hero)}
+      </div>
+
+      <div class="wrap rappi-section">
+        <p class="rappi-kicker">El reto</p>
+        <h2>${s.problem.title}</h2>
+        <p class="rappi-lead">${s.problem.body}</p>
+        <div class="rappi-points">${points(s.problem.points)}</div>
+        <blockquote class="rappi-quote">${s.problem.quote}</blockquote>
+      </div>
+
+      <div class="wrap rappi-section">
+        <p class="rappi-kicker">El objetivo</p>
+        <h2>${s.objectivesTitle}</h2>
+        <div class="rappi-objectives rappi-objectives--three">${objectives}</div>
+      </div>
+
+      <div class="rappi-acts-band">
+        <div class="wrap">
+          <div class="rappi-constraint">
+            <div class="rappi-constraint-body">
+              <p class="rappi-kicker">${s.process.kicker}</p>
+              <h2>${s.process.title}</h2>
+              ${paragraphs(s.process.body)}
+            </div>
+            ${checkList(s.process.items, "rappi-constraint-list")}
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap rappi-section">
+        <p class="rappi-kicker">La propuesta</p>
+        <h2>${s.proposal.title}</h2>
+        <p class="rappi-lead">${s.proposal.intro}</p>
+        ${acts}
+      </div>
+
+      <div class="wrap rappi-section">
+        <p class="rappi-kicker">Decisiones de diseño clave</p>
+        <h2>${s.decisionsTitle}</h2>
+        <div class="rappi-decisions">${decisions}</div>
+      </div>
+
+      <div class="wrap rappi-section rappi-constraint">
+        <div class="rappi-constraint-body">
+          <p class="rappi-kicker">${s.challenge.kicker}</p>
+          <h2>${s.challenge.title}</h2>
+          ${paragraphs(s.challenge.body)}
+        </div>
+        ${checkList(s.challenge.items, "rappi-constraint-list")}
+      </div>
+
+      <div class="rappi-impact">
+        <div class="wrap">
+          <p class="rappi-kicker">Resultado</p>
+          <h2>${s.impact.title}</h2>
+          ${statRow(s.impact.stats, "rappi-kpis rappi-kpis--impact")}
+          <p class="rappi-lead">${s.impact.body}</p>
+        </div>
+      </div>
+
+      <div class="wrap rappi-section">
+        <p class="rappi-kicker">Lecciones aprendidas</p>
+        <ul class="rappi-lessons">${lessons}</ul>
+      </div>
+
+      <div class="wrap case-bio-wrap">
+        ${bioCard()}
+      </div>
+    </div>
+  `;
+}
+
 function renderTratoBrandCaseStudy(project) {
   const b = project.brand;
 
@@ -3479,6 +3653,8 @@ function renderDetail(slug) {
       ? renderRappi8CaseStudy(project)
       : project.template === "trato"
       ? renderTratoCaseStudy(project)
+      : project.template === "bia"
+      ? renderBiaCaseStudy(project)
       : project.template === "trato-brand"
       ? renderTratoBrandCaseStudy(project)
       : project.template === "messa"

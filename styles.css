@@ -4000,6 +4000,46 @@ footer p { margin: 0; }
   color: var(--text-soft);
 }
 
+/* ---------- Design Engineering con Bia (acento turquesa Bia) ---------- */
+.rappi--bia {
+  --rappi: #0b8a73;
+  --rappi-soft: rgba(11, 138, 115, 0.1);
+}
+
+:root[data-theme="dark"] .rappi--bia {
+  --rappi: #2ee6c0;
+  --rappi-soft: rgba(46, 230, 192, 0.12);
+}
+
+/* Bia: el texto usa todo el ancho del contenedor */
+.rappi--bia h2,
+.rappi--bia .rappi-tagline,
+.rappi--bia .rappi-lead,
+.rappi--bia .rappi-act h3,
+.rappi--bia .rappi-act-body,
+.rappi--bia .rappi-constraint-body p,
+.rappi--bia .rappi-lessons,
+.rappi--bia .rappi-quote {
+  max-width: none;
+}
+
+.bia-shot img {
+  max-width: 1080px;
+  border-radius: clamp(10px, 1.6vw, 18px);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 30px 60px -30px var(--shadow);
+}
+
+.rappi-hero .bia-shot {
+  margin-top: 56px;
+}
+
+.bia-shot--narrow img {
+  max-width: 640px;
+  border: 0;
+  box-shadow: none;
+}
+
 /* ---------- Creación de marca - Trato ---------- */
 .tb-hero {
   margin: 56px 0 0;

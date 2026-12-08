@@ -2714,6 +2714,212 @@ const PROJECTS = [
       team: "Equipo fundador: 3 cofundadores. Producto, operación y tecnología construidos en conjunto desde cero.",
     },
   },
+  {
+    slug: "design-engineering-bia",
+    title: "Design Engineering con Bia",
+    subtitle: "De un dashboard convencional a dos productos con sistema propio",
+    category: "Product Design",
+    categories: ["Product Design", "UX/UI", "Design System"],
+    year: "2026",
+    role: "Design Engineer",
+    tools: "React, Vite, Claude Code, GitHub Pages",
+    gradient: "linear-gradient(150deg, #04130f, #0b3d33 55%, #18c7a3)",
+    template: "bia",
+    cardDesktop: "projects/14.%20bia-test/card-bia-test.jpg",
+    summary:
+      "Design Engineering para Bia: transformar Olibia, un dashboard comercial convencional, y diseñar una experiencia para entender la factura de energía de un negocio. Dos productos en React unidos por un sistema propio.",
+    challenge:
+      "«Diseña algo que enamore»: un uplift radical de un dashboard comercial y una experiencia para que una persona sin conocimientos de energía entienda por qué su factura subió un 25% y qué hacer.",
+    approach:
+      "Sistema de tokens y componentes primero, iteraciones cortas sobre el prototipo vivo y auditorías de retícula de 8 px, WCAG 2.2 AA y responsive como criterio de cierre.",
+    result:
+      "Dos experiencias funcionales y un design system interactivo, con accesibilidad y responsive verificados en el navegador.",
+    story: {
+      tagline:
+        "Diseño y desarrollo al mismo nivel de detalle: dos productos con un sistema propio.",
+      context: [
+        { label: "Rol", value: "Design Engineer (diseño de producto + front-end)" },
+        { label: "Equipo", value: "Yo, con Claude Code como asistente de implementación y auditoría" },
+        { label: "Producto", value: "Olibia (dashboard comercial) y Bia (factura de energía para negocios)" },
+        { label: "Entregable", value: "Prototipos funcionales en React y design system interactivo" },
+      ],
+      hero: {
+        src: "projects/14.%20bia-test/hero-bia-test.jpg",
+        caption: "Bia: la comparación de la factura responde en una frase por qué subió el valor.",
+      },
+      problem: {
+        title: "«Diseña algo que enamore».",
+        body:
+          "El brief de Bia planteaba dos frentes en React, con libertad de diseño y una vara alta: dirección visual propia, interacción y detalle, claridad de la información y calidad de ejecución, incluidos estados vacíos y de carga, accesibilidad, teclado y responsive.",
+        points: [
+          {
+            t: "Uplift radical de Olibia",
+            d: "Transformar un dashboard comercial funcional pero deliberadamente convencional: indicadores, gráficas, filtros, tabla y detalle de oportunidades.",
+          },
+          {
+            t: "Una experiencia para Bia",
+            d: "Una persona administra tres cafeterías y su factura de energía subió de $4,8 M a $6 M COP (+25%). Tiene pocos minutos para entender por qué y decidir qué hacer, sin ser experta en energía.",
+          },
+        ],
+        quote: "Dos productos distintos, una misma dirección visual y un mismo sistema.",
+      },
+      objectivesTitle: "Diseño, claridad y calidad medible.",
+      objectives: [
+        {
+          n: "01",
+          t: "Una dirección visual propia",
+          d: "Coherente entre dos productos distintos, con un mismo lenguaje visual y de interacción.",
+        },
+        {
+          n: "02",
+          t: "La respuesta primero",
+          d: "Que cada pantalla responda primero la pregunta principal del usuario, y que la exploración sea opcional.",
+        },
+        {
+          n: "03",
+          t: "Calidad verificada",
+          d: "Recorridos completos con criterios medibles: retícula de 8 px, WCAG 2.2 AA y responsive de 320 a 1440 px.",
+        },
+      ],
+      process: {
+        kicker: "Proceso",
+        title: "Sistema primero, prototipo vivo después.",
+        body: [
+          "La dirección de arte mezcló el estilo de Bia con una estética minimalista en modo oscuro, inspirada en Tesla, con la información gráfica como protagonista: un único fondo con módulos flotantes y un menú lateral con efecto LiquidGlass.",
+          "Antes de las pantallas construí una librería de componentes con tokens de color, espaciado, radios, tipografía y movimiento. Cada ronda se revisaba en el navegador: el acento salió del rayo de la marca Bia, llevado un 10% hacia neón, y el brillo neón se retiró porque generaba marcos que parecían un error.",
+        ],
+        items: [
+          "React 19 + Vite, con CSS propio basado en tokens",
+          "Montserrat y Coolicons",
+          "Claude Code para implementación y auditorías",
+          "GitHub + GitHub Pages para el despliegue",
+        ],
+      },
+      proposal: {
+        title: "Dos productos, un mismo sistema.",
+        intro:
+          "Diseñé y construí las dos experiencias y el design system que las une. Estas son las pantallas del prototipo.",
+        acts: [
+          {
+            kicker: "Producto 01 · Olibia",
+            title: "Un dashboard que separa lo que cambia de lo que no",
+            body:
+              "Dos zonas con alcance explícito: «Resultados del periodo» (cierres del equipo, que no cambian con los filtros) y «Pipeline abierto» (todo lo que sí responde a ellos). La meta va primero, con un anillo de progreso y la comparación contra el mes anterior. Las gráficas de etapa y canal funcionan como filtros, la tabla se ordena y cada oportunidad abre un panel con su avance y la acción de registrar el seguimiento.",
+            mockup: {
+              src: "projects/14.%20bia-test/olibia-dashboard.jpg",
+              caption: "Dashboard de Olibia con el menú lateral de vidrio, la meta del mes y el pipeline abierto.",
+            },
+            figures: [
+              { src: "projects/14.%20bia-test/olibia-pipeline.jpg", caption: "Pipeline abierto: las gráficas de etapa y canal funcionan como filtros." },
+              { src: "projects/14.%20bia-test/olibia-detalle-oportunidad.jpg", caption: "Detalle de oportunidad con su avance en el embudo y el registro del seguimiento." },
+              { src: "projects/14.%20bia-test/olibia-periodo.jpg", caption: "Selector «Periodo · Oct»: solo se habilitan los meses con datos." },
+              { src: "projects/14.%20bia-test/olibia-modo-claro.jpg", caption: "Modo claro, desde la configuración del menú lateral." },
+            ],
+          },
+          {
+            kicker: "Producto 02 · Bia",
+            title: "La respuesta primero, la explicación después",
+            body:
+              "La comparación de meses es el módulo principal: subió $1,2 M porque se consumieron 1.500 kWh más, con la misma tarifa. Una cascada descompone la diferencia en cuatro aportes que suman exacto, incluido uno que nadie busca: octubre tuvo un día más. Después vienen las sedes, el consumo diario, las posibles causas y tres pasos ordenados por esfuerzo.",
+            mockup: {
+              src: "projects/14.%20bia-test/bia-consumo-diferencial.jpg",
+              caption: "Detalles de consumo: la cascada explica la diferencia, en dinero o kWh y en vista diferencial o completa.",
+            },
+            figures: [
+              { src: "projects/14.%20bia-test/bia-consumo-completo.jpg", caption: "Vista completa del consumo de los dos meses." },
+              { src: "projects/14.%20bia-test/bia-sedes-consumo-diario.jpg", caption: "Sedes y consumo diario: el salto del 12 de octubre en Chapinero." },
+              { src: "projects/14.%20bia-test/bia-hipotesis.jpg", caption: "Hechos vs. hipótesis: posibles causas ordenadas por probabilidad, cada una con su forma de confirmarla." },
+              { src: "projects/14.%20bia-test/bia-pasos.jpg", caption: "Qué hacer ahora: tres pasos en orden de esfuerzo, con estados de carga y confirmación." },
+              { src: "projects/14.%20bia-test/bia-modo-claro.jpg", caption: "Bia en modo claro." },
+              { src: "projects/14.%20bia-test/perfiles-navegacion.jpg", caption: "Navegación por perfiles: se cambia de producto desde el perfil del usuario (comercial o cliente)." },
+            ],
+          },
+          {
+            kicker: "Extra · Design System",
+            title: "Un design system vivo, no capturas",
+            body:
+              "Tokens con contraste WCAG medido en vivo, componentes con panel de variantes y gráficas reutilizables. Son los mismos componentes del producto, así que el sistema y las pantallas no se pueden desalinear.",
+            mockup: {
+              src: "projects/14.%20bia-test/design-system.jpg",
+              caption: "Design System: tokens de color con su contraste medido.",
+            },
+            figures: [
+              { src: "projects/14.%20bia-test/design-system-graficas.jpg", caption: "Gráficas reutilizables entre Olibia y Bia." },
+            ],
+          },
+          {
+            kicker: "Responsive",
+            title: "De 320 a 1440 px sin desbordes",
+            body:
+              "Las dos experiencias se adaptan a móvil manteniendo la jerarquía: en Bia la conclusión sigue siendo lo primero que se lee, y en Olibia la meta del mes encabeza la pantalla.",
+            mockup: {
+              src: "projects/14.%20bia-test/responsive-movil.png",
+              caption: "Bia y Olibia en móvil.",
+              narrow: true,
+            },
+            figures: [],
+          },
+        ],
+      },
+      decisionsTitle: "Principios aplicados, no decoración.",
+      decisions: [
+        {
+          law: "Pirámide invertida",
+          t: "Progressive disclosure",
+          d: "En Bia la conclusión va en la primera tarjeta. La cascada, las sedes y las hipótesis aparecen a medida que el usuario quiere profundizar.",
+        },
+        {
+          law: "Von Restorff",
+          t: "Un solo color de acento",
+          d: "Reservado para lo importante: el mes actual, la meta, el consumo nocturno y las acciones. Todo lo demás va en grises de referencia.",
+        },
+        {
+          law: "Visibility of system status",
+          t: "Qué datos responden a los filtros",
+          d: "Las etiquetas «no cambia con filtros» y «Responde a los filtros», junto al contador de filtros activos, hacen explícito el alcance de cada dato.",
+        },
+        {
+          law: "Error prevention",
+          t: "Honestidad de los datos",
+          d: "Los meses sin datos se ven pero no se eligen, el eje cortado de la cascada se marca y el ahorro se rotula como «estimado».",
+        },
+        {
+          law: "Ley de Fitts",
+          t: "Accesibilidad desde los tokens",
+          d: "Objetivos interactivos de 24 px o más, foco siempre visible y acciones importantes que no dependen del hover.",
+        },
+      ],
+      challenge: {
+        kicker: "El reto",
+        title: "Diseñar y construir al mismo nivel de detalle.",
+        body: [
+          "El rol de Design Engineer exige que la decisión visual y la implementación sean la misma cosa. Por eso cada ajuste se validó en el prototipo real y no en un mockup estático: contraste, ritmo de 8 px, comportamiento con teclado y adaptación a móvil.",
+          "Usar AI como asistente aceleró la implementación y las auditorías, pero la dirección, las prioridades y cada corrección fueron decisiones mías, iteración por iteración.",
+        ],
+        items: [
+          "Dos productos distintos con un mismo lenguaje",
+          "Un sistema compartido antes de las pantallas",
+          "Auditorías de contraste, retícula y responsive",
+          "Datos coherentes de punta a punta",
+        ],
+      },
+      impact: {
+        title: "Dos experiencias funcionales, verificadas en el navegador.",
+        stats: [
+          { value: "2 productos", label: "Olibia y Bia, unidos por un design system interactivo" },
+          { value: "WCAG 2.2 AA", label: "en modo claro y oscuro, con objetivos de 24 px o más" },
+          { value: "320–1440 px", label: "de responsive, sin desbordes y con navegación por teclado" },
+        ],
+        body:
+          "El escenario de Bia cuadra al kWh y al peso ($4,8 M → $6 M, 6.000 → 7.500 kWh, tarifa constante de $800/kWh), y la entrega incluyó un repositorio documentado con las decisiones y qué probar.",
+      },
+      lessons: [
+        "Leer el brief completo es parte del diseño: los mejores hallazgos (el menú escondido, el alcance de los filtros, la causa sin confirmar) no estaban en el brief principal sino en el material.",
+        "Quitar también es diseñar: la experiencia de Bia mejoró en cada iteración al quitar texto, numeraciones y vistas redundantes, no al agregar.",
+        "La accesibilidad se diseña desde los tokens: definir desde el inicio contrastes, retícula y tamaños de control hizo que la auditoría final encontrara pocos problemas, y fáciles de corregir.",
+      ],
+    },
+  },
 ];
 
 const CATEGORIES = [
