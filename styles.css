@@ -3753,6 +3753,72 @@ footer p { margin: 0; }
   }
 }
 
+/* ---------- Rappi8 - Design System ---------- */
+.rappi--r8 .r8-highlight {
+  margin: 24px 0 0;
+}
+
+.rappi--r8 .ds-reuse.r8-figures {
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 28px;
+}
+
+@media (max-width: 560px) {
+  .rappi--r8 .ds-reuse.r8-figures {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Botón «Volver arriba» (proyectos) ---------- */
+.back-to-top {
+  position: fixed;
+  top: calc(var(--nav-h) + 14px);
+  left: 50%;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px 7px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+}
+
+.back-to-top:hover {
+  background: #1c1c1e;
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--rappi, #ff7a5c);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top,
+  .back-to-top.is-visible {
+    transform: translate(-50%, 0);
+    transition: opacity 0.2s ease, visibility 0s;
+  }
+}
+
 /* ---------- Botón conector entre proyectos relacionados ---------- */
 .case-title-row {
   display: flex;

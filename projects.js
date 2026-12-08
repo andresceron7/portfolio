@@ -1165,6 +1165,218 @@ const PROJECTS = [
     },
   },
   {
+    slug: "rappi8-design-system",
+    title: "Rappi8 - Design System",
+    subtitle: "Transformación y desarrollo de nuevos componentes",
+    category: "Design System",
+    categories: ["Design System", "Branding"],
+    year: "2025",
+    role: "Product Designer",
+    tools: "Figma, Figma Dev Mode",
+    gradient: "linear-gradient(150deg, #ff6b2c, #e0115f)",
+    template: "rappi8",
+    cardPhone: "projects/13.%20Rappi%20-%20design%20system%20R8/card-rappi8.webp",
+    summary:
+      "La reconstrucción del Design System de la app de Rappi: más de 200 componentes auditados, limpiados y reconstruidos en una nueva librería, Rappi8. Mi foco fueron los componentes de Pagos, Checkout y Post-Order.",
+    challenge:
+      "Rappi7 había crecido de forma orgánica durante años: componentes duplicados, variantes que ya no se usaban y tokens de color repetidos o desactualizados. Era la base entera de la app la que necesitaba reconstruirse.",
+    approach:
+      "Auditoría del uso real en producto, benchmark visual y reconstrucción por áreas entre 8 diseñadores. En Pagos, componentes con propiedades booleanas independientes en lugar de una variante por cada caso.",
+    result:
+      "Rappi8 se construyó y publicó en un quarter, y hoy es la base visual y de componentes que consume toda la app, consultada por todos los equipos de diseño y desarrollo.",
+    story: {
+      tagline: "Reconstruir desde cero el Design System de Rappi, componente por componente.",
+      context: [
+        { label: "Rol", value: "Product Designer — componentes de Pagos, Checkout y Post-Order" },
+        { label: "Equipo", value: "8 diseñadores + 1 líder de diseño · +10 desarrolladores frontend y backend" },
+        { label: "Producto", value: "Rappi8, sucesora de Rappi7" },
+        { label: "Estado", value: "Publicado y adoptado por diseño y desarrollo" },
+      ],
+      heroMockup: "projects/13.%20Rappi%20-%20design%20system%20R8/hero-rappi8.webp",
+      stats: [
+        { value: "200+", label: "componentes reconstruidos con sus variantes y tokens" },
+        { value: "~50%", label: "reemplazados o construidos prácticamente de cero" },
+        { value: "1 quarter", label: "de la auditoría a la librería publicada" },
+      ],
+      problem: {
+        body:
+          "Rappi7, el Design System vigente de la app, había crecido de forma orgánica durante años. No era un problema de un componente puntual: era la base entera sobre la que se construía toda la experiencia la que necesitaba una reconstrucción ordenada.",
+        cards: [
+          { n: "01", t: "Componentes duplicados", d: "Piezas que resolvían lo mismo, creadas por equipos distintos en momentos distintos." },
+          { n: "02", t: "Variantes muertas", d: "Variantes que ya no se usaban en producción pero seguían en la librería, confundiendo a quien la consultaba." },
+          { n: "03", t: "Tokens desactualizados", d: "Colores repetidos o desalineados frente a las tendencias visuales del momento." },
+        ],
+      },
+      objectives: [
+        { n: "01", t: "Auditar y jerarquizar", d: "Revisar la totalidad de componentes: qué se seguía usando, qué debía limpiarse y qué debía construirse de cero." },
+        { n: "02", t: "Reconstruir la librería", d: "Más de 200 componentes con sus variantes y tokens, consolidados en Rappi8, listos para diseño y desarrollo." },
+        { n: "03", t: "Adopción sin fricción", d: "Documentación suficiente para que todos los equipos de la compañía, no solo diseño, pudieran adoptar la nueva librería." },
+      ],
+      research: {
+        body:
+          "Antes de rediseñar un solo componente, el equipo completo hizo un trabajo de auditoría para decidir qué merecía actualizarse y qué ya funcionaba bien.",
+        items: [
+          "Uso real de cada componente en el producto",
+          "Duplicados y variantes muertas identificados",
+          "Benchmark de tendencias visuales vigentes",
+          "Decisión por componente: mantener, limpiar o reconstruir",
+        ],
+        highlight: { value: "~50%", label: "de los componentes terminó reemplazado o modificado lo suficiente como para construirse prácticamente de cero." },
+      },
+      role: {
+        body: [
+          "Dentro de un equipo de 8 diseñadores trabajando de forma híbrida en Figma, mi especialidad fue Pagos, Checkout y Post-Order: la zona de la app donde el usuario confirma su método de pago, revisa su compra y hace seguimiento después de comprar.",
+          "Construí, modifiqué y organicé los componentes de esa área, cada uno con sus variantes, estados y propiedades configurables. Además de diseñarlos, mi rol incluyó:",
+        ],
+        tasks: [
+          { t: "Alineación con desarrollo", d: "Variantes y tokens estructurados en Figma Dev Mode para ser consumibles directamente en código, revisados componente por componente con los desarrolladores." },
+          { t: "Validación con QA", d: "Confirmar que lo construido correspondía exactamente a lo esperado antes de publicar una librería que iba a usar toda la compañía." },
+          { t: "Documentación de semántica", d: "La escala tipográfica y de espaciado del sistema: lo que sostiene la consistencia visual entre todos los componentes." },
+        ],
+      },
+      explorer: {
+        path: "projects/13.%20Rappi%20-%20design%20system%20R8/componentes/",
+        intro:
+          "Cinco de los componentes que construí para Pagos. No se diseñó una pantalla: se diseñó un sistema de variantes y propiedades para cubrir cualquier escenario real de pago. Elige uno y recorre sus casos.",
+        components: [
+          {
+            key: "item",
+            name: "Ítem de método de pago",
+            figmaName: "payment_item",
+            desc: "La fila que representa una tarjeta o un método guardado dentro de un listado, con estados de activo, seleccionado, deuda pendiente, deshabilitado y carga.",
+            props: ["State: default / selected / debt / disabled / skeleton", "image", "card_number", "secundary_line", "balance", "method_message", "warning", "action_btn"],
+            cases: [
+              { label: "Default", src: "pi-default" },
+              { label: "Seleccionado", src: "pi-selected" },
+              { label: "Deuda pendiente", src: "pi-debt" },
+              { label: "Deshabilitado", src: "pi-disabled" },
+              { label: "Error · fondos insuficientes", src: "pi-error" },
+              { label: "Reintentar", src: "pi-retry" },
+              { label: "Advertencia", src: "pi-tooltip" },
+              { label: "Promoción", src: "pi-promo" },
+              { label: "RappiCuenta con saldo", src: "pi-rappicuenta" },
+              { label: "Skeleton", src: "pi-skeleton" },
+            ],
+          },
+          {
+            key: "list",
+            name: "Lista de métodos de pago",
+            figmaName: "payment-list",
+            desc: "La versión usada en el flujo de checkout, con estado para agregar un nuevo método y soporte para cuotas, promociones, saldo y mensajes de error.",
+            props: ["status: default / add-method / disabled / skeleton", "Installments", "show-promo", "balance", "method_message", "card-logo", "show-verify", "tag-principal", "divider"],
+            cases: [
+              { label: "Default con cuotas", src: "pl-default" },
+              { label: "Opciones de checkout", src: "pl-checkout" },
+              { label: "Checkout sin método principal", src: "pl-no-default" },
+              { label: "Agregar método de pago", src: "pl-add" },
+              { label: "Crédito o débito con marcas", src: "pl-add-brands" },
+              { label: "Deshabilitado", src: "pl-disabled" },
+              { label: "Skeleton", src: "pl-skeleton" },
+            ],
+          },
+          {
+            key: "card",
+            name: "Detalle visual de tarjeta",
+            figmaName: "card_details",
+            desc: "La tarjeta ilustrada, como la física: número enmascarado, nombre y vencimiento, con un diseño por emisor y sus propios estados de carga y deshabilitado.",
+            props: ["status: default / skeleton / disabled", "above_name", "card_details", "expiration_date", "verified", "main-method", "tag-coin", "warning", "alias-edit"],
+            cases: [
+              { label: "RappiCuenta", src: "cd-rappicuenta" },
+              { label: "Nubank", src: "cd-nubank" },
+              { label: "Mercado Pago", src: "cd-mercadopago" },
+              { label: "Tarjeta dinámica", src: "cd-dinamica" },
+              { label: "Verificada", src: "cd-verified" },
+              { label: "Deshabilitada", src: "cd-disabled" },
+              { label: "Skeleton", src: "cd-skeleton" },
+            ],
+          },
+          {
+            key: "selector",
+            name: "Selector de método de pago",
+            figmaName: "payment-method-item",
+            desc: "El componente reducido para elegir rápido un método dentro de un flujo corto, con estado para agregar un método nuevo y su versión en lista.",
+            props: ["state: default / add-pm / disabled / skeleton", "second-line", "extra-info", "left-action", "right-image"],
+            cases: [
+              { label: "Default", src: "pm-default" },
+              { label: "Agregar método", src: "pm-add" },
+              { label: "Tarjeta vencida", src: "pm-disabled" },
+              { label: "Skeleton", src: "pm-skeleton" },
+              { label: "Lista con «Ver más»", src: "pm-list" },
+              { label: "Error con reintento", src: "pm-placeholder" },
+            ],
+          },
+          {
+            key: "pcard",
+            name: "Tarjeta de método",
+            figmaName: "payment-card",
+            desc: "La tarjeta resumida del método con sus etiquetas (asociado a Pro, secundario, principal) y una acción para convertirla en el método principal.",
+            props: ["state: default / disabled", "verified"],
+            cases: [
+              { label: "Default", src: "pc-default" },
+              { label: "Deshabilitada", src: "pc-disabled" },
+            ],
+          },
+        ],
+      },
+      specs: {
+        body:
+          "Cada componente de pagos se construyó con propiedades booleanas independientes: mostrar u ocultar logo, número de tarjeta, saldo, ícono de verificación o etiquetas de promoción, entre otras. Así, un mismo componente se adapta a decenas de escenarios reales sin necesitar una variante nueva por cada combinación.",
+        boards: [
+          { src: "projects/13.%20Rappi%20-%20design%20system%20R8/doc-cd-props.webp", caption: "card_details: tabla de propiedades con verified y card_details activados y desactivados." },
+          { src: "projects/13.%20Rappi%20-%20design%20system%20R8/doc-pm-variants.webp", caption: "payment-method-item: las variantes documentadas a partir de un solo componente y sus propiedades." },
+        ],
+        figures: [
+          { src: "projects/13.%20Rappi%20-%20design%20system%20R8/doc-pi-props.webp", caption: "payment_item: tabla de propiedades por estado." },
+          { src: "projects/13.%20Rappi%20-%20design%20system%20R8/doc-pl-props.webp", caption: "payment-list: combinaciones de propiedades en checkout." },
+        ],
+      },
+      collaboration: {
+        title: "Validado con desarrollo y QA, no entregado y ya.",
+        body: [
+          "Trabajé junto a Ingeniería en Figma Dev Mode, estructurando variantes y tokens para que fueran directamente consumibles en código, y me senté con los desarrolladores a revisar la construcción de cada componente sin que se escaparan detalles.",
+          "Con QA validamos que lo construido coincidiera exactamente con lo esperado antes de publicar. En una librería de este tamaño, ese paso es el que evita que el «casi 100 % correcto» se convierta en inconsistencias reales en producción.",
+        ],
+        teams: ["8 diseñadores + líder de diseño", "+10 desarrolladores frontend y backend", "Quality Assurance", "Figma Dev Mode"],
+      },
+      decisions: [
+        { law: "Consistencia y estándares", t: "Llevada al límite de 200+ componentes", d: "La reconstrucción no fue estética: un mismo patrón, como un ícono de verificación o un estado deshabilitado, se comporta igual sin importar el componente o el equipo." },
+        { law: "Escalabilidad", t: "Propiedades booleanas, no variantes infinitas", d: "Propiedades independientes evitaron la explosión combinatoria, y por eso esos componentes soportan escenarios que ni siquiera existían cuando se diseñaron." },
+        { law: "Adopción", t: "La documentación es parte del componente", d: "Tokens, props y casos de uso documentados directamente en Figma Dev Mode: sin eso, la librería no era adoptable por otros equipos." },
+        { law: "Calidad", t: "Validado en conjunto, no entregado", d: "Revisar componente por componente con desarrollo y QA es lo que hizo que la librería funcionara igual en producción que en Figma." },
+      ],
+      challenge: {
+        kicker: "El reto",
+        title: "Escala y coordinación, más que interfaz.",
+        body: [
+          "Reconstruir más de 200 componentes, con cerca de la mitad hechos prácticamente de cero, exigió que 8 diseñadores trabajaran en paralelo sobre la misma librería sin pisarse ni romper la consistencia entre sí.",
+          "Todo esto sin retrasar los demás proyectos de la compañía, que seguían dependiendo de la librería anterior mientras la nueva se construía.",
+        ],
+        items: [
+          "Trabajo dividido por área (en mi caso, Pagos, Checkout y Post-Order)",
+          "Conversación y lineamientos constantes entre equipos",
+          "Codificación, tokens y variantes alineados con +10 desarrolladores",
+          "Sin bloquear a los proyectos que usaban Rappi7",
+        ],
+      },
+      impact: {
+        note:
+          "No hay una métrica de negocio asociada: es una actualización de infraestructura de diseño, no una feature de producto. Su impacto es estructural.",
+        cards: [
+          { n: "Tiempo", t: "Publicada en un quarter", d: "De la auditoría a una librería publicada, con 8 diseñadores y más de 10 desarrolladores involucrados." },
+          { n: "Producto", t: "La base de toda la app", d: "Rappi8 es hoy la base visual y de componentes que consume toda la aplicación de Rappi." },
+          { n: "Equipo", t: "Consultada por toda la compañía", d: "Todos los equipos de diseño y desarrollo trabajan sobre la misma librería." },
+        ],
+      },
+      lessons: [
+        "Construir un Design System de este tamaño en equipo, con 8 diseñadores en paralelo sobre la misma librería, enseña a organizar, documentar y comunicar decisiones con una disciplina que un proyecto individual no exige de la misma forma.",
+        "Diseñar componentes con propiedades configurables, y no solo con variantes fijas, es lo que realmente determina si una librería escala o si cada caso nuevo termina pidiendo una variante más.",
+        "Sentarme con desarrollo y QA, en vez de entregar el diseño y pasar al siguiente componente, fue lo que garantizó que la librería funcionara igual de bien en producción que en Figma.",
+      ],
+      privacy:
+        "Esta librería es un archivo privado del equipo de diseño de Rappi. Aquí se muestran solo los componentes en los que tuve participación directa, documentados de forma genérica para el portafolio; la interfaz final que representan es la misma que ve cualquier usuario de la app.",
+    },
+  },
+  {
     slug: "detalle-metodo-pago-rappi",
     title: "Detalle de método de pago - Rappi",
     subtitle: "Centro de control, prevención de fraude y monetización",

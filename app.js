@@ -2486,6 +2486,7 @@ function renderMessaCaseStudy(project) {
 const DS_COMPONENTS_PATH ="projects/10.%20Rappi%20DS%20post%20order/componentes/";
 
 function componentExplorer(explorer) {
+  const base = explorer.path || DS_COMPONENTS_PATH;
   const tabs = explorer.components
     .map(
       (c, i) => `
@@ -2501,7 +2502,7 @@ function componentExplorer(explorer) {
       (c, i) => `
         <div class="cx-panel" data-panel="${c.key}"${i === 0 ? "" : " hidden"}>
           <div class="cx-stage">
-            <img class="cx-preview" src="${DS_COMPONENTS_PATH}${c.cases[0].src}.webp" alt="${c.name}: ${c.cases[0].label}" />
+            <img class="cx-preview" src="${base}${c.cases[0].src}.webp" alt="${c.name}: ${c.cases[0].label}" />
           </div>
           <div class="cx-side">
             <p class="cx-figma-name">${c.figmaName}</p>
@@ -2511,7 +2512,7 @@ function componentExplorer(explorer) {
             <div class="cx-cases" role="radiogroup" aria-label="Casos de ${c.name}">${c.cases
               .map(
                 (k, j) => `
-                  <button type="button" class="cx-case${j === 0 ? " is-active" : ""}" role="radio" aria-checked="${j === 0}" data-src="${DS_COMPONENTS_PATH}${k.src}.webp" data-label="${k.label}">${k.label}</button>
+                  <button type="button" class="cx-case${j === 0 ? " is-active" : ""}" role="radio" aria-checked="${j === 0}" data-src="${base}${k.src}.webp" data-label="${k.label}">${k.label}</button>
                 `
               )
               .join("")}</div>
@@ -2753,6 +2754,175 @@ function renderRappiDsCaseStudy(project) {
       <div class="wrap rappi-section">
         <p class="rappi-kicker">Lecciones aprendidas</p>
         <ul class="rappi-lessons">${lessons}</ul>
+      </div>
+
+      <div class="wrap case-bio-wrap">
+        ${bioCard()}
+      </div>
+    </div>
+  `;
+}
+
+function renderRappi8CaseStudy(project) {
+  const s = project.story;
+
+  const contextChips = s.context
+    .map(
+      (c) => `
+        <div class="rappi-chip">
+          <span class="rappi-chip-label">${c.label}</span>
+          <span class="rappi-chip-value">${c.value}</span>
+        </div>
+      `
+    )
+    .join("");
+
+  const cards = (items, className) =>
+    `<div class="rappi-objectives ${className || ""}">${items
+      .map(
+        (o) => `
+          <div class="rappi-objective">
+            ${o.n ? `<span class="rappi-objective-n">${o.n}</span>` : ""}
+            <h4>${o.t}</h4>
+            <p>${o.d}</p>
+          </div>
+        `
+      )
+      .join("")}</div>`;
+
+  const figures = s.specs.figures
+    .map(
+      (f) => `
+        <figure class="ds-reuse-item">
+          <img src="${f.src}" alt="${f.caption}" loading="lazy" />
+          <figcaption>${f.caption}</figcaption>
+        </figure>
+      `
+    )
+    .join("");
+
+  const decisions = s.decisions
+    .map(
+      (d) => `
+        <div class="rappi-decision">
+          <span class="rappi-decision-law">${d.law}</span>
+          <h4>${d.t}</h4>
+          <p>${d.d}</p>
+        </div>
+      `
+    )
+    .join("");
+
+  const paras = (arr) => arr.map((p) => `<p>${p}</p>`).join("");
+  const teams = s.collaboration.teams.map((t) => `<li class="rappi-team">${t}</li>`).join("");
+  const lessons = s.lessons.map((l) => `<li>${l}</li>`).join("");
+
+  return `
+    <div class="detail rappi rappi--ds rappi--r8">
+      <div class="wrap">
+        <a class="back-link" href="#/proyectos">&larr; Todos los proyectos</a>
+      </div>
+
+      <div class="wrap rappi-hero">
+        <p class="detail-tag">${projectCategories(project).join(" &middot; ")} &middot; ${project.year}</p>
+        ${caseTitle(project)}
+        <p class="rappi-tagline">${s.tagline}</p>
+        <div class="rappi-chips">${contextChips}</div>
+        <div class="rappi-stage rappi-stage--single">
+          <div class="rappi-mockup ds-hero">
+            <img src="${s.heroMockup}" alt="${project.title}: tarjetas, listas de pago y checkout construidos con Rappi8" loading="lazy" />
+          </div>
+        </div>
+        ${statRow(s.stats, "rappi-kpis")}
+      </div>
+
+      <div class="wrap rappi-section">
+        <p class="rappi-kicker">El problema</p>
+        <h2>Una librería que creció durante años sin orden.</h2>
+        <p class="rappi-lead">${s.problem.body}</p>
+        ${cards(s.problem.cards, "rappi-objectives--three")}
+      </div>
+
+      <div class="wrap rappi-section">
+        <p class="rappi-kicker">Objetivo</p>
+        <h2>Auditar, reconstruir y documentar.</h2>
+        ${cards(s.objectives, "rappi-objectives--three")}
+      </div>
+
+      <div class="wrap rappi-section rappi-constraint">
+        <div class="rappi-constraint-body">
+          <p class="rappi-kicker">Research</p>
+          <h2>Antes de rediseñar, auditar.</h2>
+          <p>${s.research.body}</p>
+          <div class="rappi-baseline r8-highlight">
+            <span class="rappi-stat-value">${s.research.highlight.value}</span>
+            <p class="rappi-stat-label">${s.research.highlight.label}</p>
+          </div>
+        </div>
+        ${checkList(s.research.items, "rappi-constraint-list")}
+      </div>
+
+      <div class="wrap rappi-section">
+        <p class="rappi-kicker">Mi rol</p>
+        <h2>Pagos, Checkout y Post-Order.</h2>
+        ${s.role.body.map((p) => `<p class="rappi-lead">${p}</p>`).join("")}
+        ${cards(s.role.tasks, "rappi-objectives--three")}
+      </div>
+
+      <div class="rappi-acts-band">
+        <div class="wrap">
+          <p class="rappi-kicker">Explorador de componentes</p>
+          <h2>Los componentes de pagos, cada uno con sus casos.</h2>
+          <p class="rappi-lead">${s.explorer.intro}</p>
+          ${componentExplorer(s.explorer)}
+        </div>
+      </div>
+
+      <div class="wrap rappi-section">
+        <p class="rappi-kicker">Propiedades y variantes</p>
+        <h2>Propiedades booleanas en vez de variantes infinitas.</h2>
+        <p class="rappi-lead">${s.specs.body}</p>
+        ${s.specs.boards.map((b) => zoomBoard(b, b.caption)).join("")}
+        <div class="ds-reuse r8-figures">${figures}</div>
+      </div>
+
+      <div class="wrap rappi-section rappi-constraint">
+        <div class="rappi-constraint-body">
+          <p class="rappi-kicker">Trabajo con tech</p>
+          <h2>${s.collaboration.title}</h2>
+          ${paras(s.collaboration.body)}
+        </div>
+        <ul class="rappi-constraint-list rappi-teams">${teams}</ul>
+      </div>
+
+      <div class="wrap rappi-section">
+        <p class="rappi-kicker">Decisiones de diseño y principios</p>
+        <h2>Un mismo patrón, igual en todas partes.</h2>
+        <div class="rappi-decisions">${decisions}</div>
+      </div>
+
+      <div class="wrap rappi-section rappi-constraint">
+        <div class="rappi-constraint-body">
+          <p class="rappi-kicker">${s.challenge.kicker}</p>
+          <h2>${s.challenge.title}</h2>
+          ${paras(s.challenge.body)}
+        </div>
+        ${checkList(s.challenge.items, "rappi-constraint-list")}
+      </div>
+
+      <div class="rappi-impact">
+        <div class="wrap">
+          <p class="rappi-kicker">Impacto</p>
+          <h2>La base que hoy consume toda la app.</h2>
+          ${cards(s.impact.cards, "rappi-objectives--three")}
+          <p class="rappi-stat-note">${s.impact.note}</p>
+        </div>
+      </div>
+
+      <div class="wrap rappi-section">
+        <p class="rappi-kicker">Lecciones aprendidas</p>
+        <ul class="rappi-lessons">${lessons}</ul>
+        <p class="rappi-stat-note">${s.privacy}</p>
       </div>
 
       <div class="wrap case-bio-wrap">
@@ -3305,6 +3475,8 @@ function renderDetail(slug) {
       ? renderRappiPostOrderCaseStudy(project)
       : project.template === "rappi-ds"
       ? renderRappiDsCaseStudy(project)
+      : project.template === "rappi8"
+      ? renderRappi8CaseStudy(project)
       : project.template === "trato"
       ? renderTratoCaseStudy(project)
       : project.template === "trato-brand"
@@ -3656,6 +3828,38 @@ function markNav(hash) {
   });
 }
 
+// Botón «Volver arriba» de los proyectos: aparece cuando el usuario baja y ya
+// no ve la primera vista con la que llegó (más de un alto de pantalla).
+const backToTop = document.getElementById("back-to-top");
+let backToTopTicking = false;
+
+function updateBackToTop() {
+  backToTopTicking = false;
+  const show = !detailView.classList.contains("hidden") && window.scrollY > window.innerHeight;
+  if (show === backToTop.classList.contains("is-visible")) return;
+  backToTop.classList.toggle("is-visible", show);
+  backToTop.setAttribute("aria-hidden", String(!show));
+  backToTop.tabIndex = show ? 0 : -1;
+  if (show) backToTop.dataset.trackProject = (location.hash.match(/^#\/proyecto\/([^?#]+)/) || [])[1] || "";
+}
+
+window.addEventListener(
+  "scroll",
+  () => {
+    if (backToTopTicking) return;
+    backToTopTicking = true;
+    requestAnimationFrame(updateBackToTop);
+  },
+  { passive: true }
+);
+window.addEventListener("resize", updateBackToTop);
+
+backToTop.addEventListener("click", () => {
+  const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+  backToTop.blur();
+});
+
 function route() {
   const hash = location.hash || "#/";
   markNav(hash);
@@ -3676,6 +3880,7 @@ function route() {
   } else {
     showHome();
   }
+  updateBackToTop();
   // Toda pantalla que pase por aquí queda medida en GA4 (ver analytics.js)
   trackRoute(hash);
 }
