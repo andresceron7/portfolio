@@ -2725,6 +2725,9 @@ const PROJECTS = [
     tools: "React, Vite, Claude Code, GitHub Pages",
     gradient: "linear-gradient(150deg, #04130f, #0b3d33 55%, #18c7a3)",
     template: "bia",
+    // Bloqueo solo visual (no es seguridad real): SHA-256 de la contraseña
+    locked: true,
+    passwordHash: "6bda26afcb759e9410e4cccdeb6864daeb3c99e92d7e1e39c40536d4c366f494",
     cardDesktop: "projects/14.%20bia-test/card-bia-test.jpg",
     summary:
       "Design Engineering para Bia: transformar Olibia, un dashboard comercial convencional, y diseñar una experiencia para entender la factura de energía de un negocio. Dos productos en React unidos por un sistema propio.",

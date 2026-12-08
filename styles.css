@@ -4754,3 +4754,134 @@ footer p { margin: 0; }
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
+
+/* ---------- Proyectos con contraseña (bloqueo visual) ---------- */
+.card-lock {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 8px;
+  vertical-align: -1px;
+  opacity: 0.7;
+}
+
+.is-gated {
+  filter: blur(14px);
+  user-select: none;
+  pointer-events: none;
+}
+
+.gate-open,
+.gate-open body {
+  overflow: hidden;
+}
+
+.project-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.28);
+  animation: gate-in 0.25s ease-out;
+}
+
+.project-gate[hidden] {
+  display: none;
+}
+
+.project-gate-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.project-gate-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  color: var(--text);
+}
+
+.project-gate-card h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.project-gate-card > p {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.project-gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-gate-form input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.project-gate-form input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.project-gate-form .btn-primary {
+  width: 100%;
+  justify-content: center;
+}
+
+.project-gate-card .project-gate-error {
+  min-height: 20px;
+  margin: 8px 0 8px;
+  font-size: 14px;
+  color: #d70015;
+}
+
+:root[data-theme="dark"] .project-gate-card .project-gate-error {
+  color: #ff6961;
+}
+
+.project-gate-back {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.project-gate-back:hover {
+  text-decoration: underline;
+}
+
+@keyframes gate-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-gate { animation: none; }
+}

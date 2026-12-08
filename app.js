@@ -3333,7 +3333,11 @@ function projectCard(project) {
       <div class="card-tags">${projectCategories(project)
         .map((c) => `<span class="card-tag">${c}</span>`)
         .join("")}</div>
-      <h3 class="card-title">${project.title}</h3>
+      <h3 class="card-title">${project.title}${
+        project.locked
+          ? `<svg class="card-lock" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Proyecto protegido con contraseña"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`
+          : ""
+      }</h3>
       <p class="card-sub">${project.subtitle}</p>
     </div>
   `;
@@ -3666,6 +3670,7 @@ function renderDetail(slug) {
       : renderLegacyDetail(project, next);
 
   setupRappiZoom();
+  setupProjectGate(project);
 
   homeView.classList.add("hidden");
   projectsView.classList.add("hidden");
@@ -3674,6 +3679,108 @@ function renderDetail(slug) {
   setupCaseVideos();
   setupComponentExplorer();
   window.scrollTo(0, 0);
+}
+
+// ---------- Proyectos con contraseña (bloqueo solo visual) ----------
+// Se ve la intro (hero con la primera imagen); el resto queda con blur y,
+// al hacer scroll, se pide la contraseña. Queda desbloqueado por pestaña.
+let gateScrollHandler = null;
+
+function clearProjectGate() {
+  if (gateScrollHandler) {
+    window.removeEventListener("scroll", gateScrollHandler);
+    gateScrollHandler = null;
+  }
+  document.documentElement.classList.remove("gate-open");
+}
+
+function gateKey(project) {
+  return `unlocked:${project.slug}`;
+}
+
+async function sha256Hex(text) {
+  const data = new TextEncoder().encode(text);
+  const hash = await crypto.subtle.digest("SHA-256", data);
+  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function setupProjectGate(project) {
+  clearProjectGate();
+  if (!project.locked || sessionStorage.getItem(gateKey(project)) === "1") return;
+
+  const root = detailView.querySelector(".detail");
+  const hero = root && root.querySelector(".rappi-hero");
+  if (!hero) return;
+
+  const lockedEls = [];
+  let el = hero.nextElementSibling;
+  while (el) {
+    el.classList.add("is-gated");
+    el.setAttribute("aria-hidden", "true");
+    el.setAttribute("inert", "");
+    lockedEls.push(el);
+    el = el.nextElementSibling;
+  }
+  if (!lockedEls.length) return;
+
+  const gate = document.createElement("div");
+  gate.className = "project-gate";
+  gate.hidden = true;
+  gate.innerHTML = `
+    <div class="project-gate-card" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-desc">
+      <span class="project-gate-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </span>
+      <h2 id="gate-title">Este proyecto está protegido</h2>
+      <p id="gate-desc">Ingresa la contraseña para ver el caso de estudio completo.</p>
+      <form class="project-gate-form" novalidate>
+        <label class="visually-hidden" for="gate-password">Contraseña</label>
+        <input id="gate-password" type="password" autocomplete="off" placeholder="Contraseña" required />
+        <button type="submit" class="btn btn-primary">Ver proyecto</button>
+      </form>
+      <p class="project-gate-error" role="alert"></p>
+      <a class="project-gate-back" href="#/proyectos">&larr; Volver a proyectos</a>
+    </div>
+  `;
+  root.appendChild(gate);
+
+  const form = gate.querySelector("form");
+  const input = gate.querySelector("input");
+  const error = gate.querySelector(".project-gate-error");
+
+  function openGate() {
+    if (!gate.hidden) return;
+    gate.hidden = false;
+    document.documentElement.classList.add("gate-open");
+    input.focus({ preventScroll: true });
+  }
+
+  gateScrollHandler = () => {
+    if (window.scrollY > 40 && lockedEls[0].getBoundingClientRect().top < window.innerHeight * 0.8) {
+      window.removeEventListener("scroll", gateScrollHandler);
+      gateScrollHandler = null;
+      openGate();
+    }
+  };
+  window.addEventListener("scroll", gateScrollHandler, { passive: true });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const ok = (await sha256Hex(input.value.trim())) === project.passwordHash;
+    if (!ok) {
+      error.textContent = "Contraseña incorrecta. Inténtalo de nuevo.";
+      input.select();
+      return;
+    }
+    sessionStorage.setItem(gateKey(project), "1");
+    lockedEls.forEach((node) => {
+      node.classList.remove("is-gated");
+      node.removeAttribute("aria-hidden");
+      node.removeAttribute("inert");
+    });
+    gate.remove();
+    clearProjectGate();
+  });
 }
 
 function setupRappiZoom() {
@@ -4103,7 +4210,10 @@ function initGreeting() {
   }, 3000);
 }
 
-window.addEventListener("hashchange", route);
+window.addEventListener("hashchange", () => {
+  clearProjectGate();
+  route();
+});
 window.addEventListener("DOMContentLoaded", () => {
   initCookieConsent();
   initGreeting();
